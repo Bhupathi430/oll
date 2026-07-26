@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth" id="htmlRoot">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orbit Labz | Content Production Studio</title>
+  <meta name="description" content="Orbit Labz - Content studio for Creators and Brands powered by Electric Blue (#0145F2) and Canvas Cloud (#EDF1F5) agency brand colors." />
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            electricBlue: "#0145F2",
+            electricHover: "#0038cb",
+            canvasCloud: "#EDF1F5",
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      transition: background-color 0.4s ease, color 0.4s ease;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    /* Dark Mode (Creators Mode - Black 55% Opacity Theme) */
+    .mode-creators {
+      background-color: rgba(6, 6, 9, 0.55);
+      color: #ffffff;
+    }
+    .mode-creators .theme-glass {
+      background: rgba(10, 11, 18, 0.88);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+    }
+    .mode-creators .theme-card {
+      background: rgba(15, 17, 28, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+    }
+
+    /* Light Mode (Brands Mode - Canvas Cloud #EDF1F5 Theme) */
+    .mode-brands {
+      background-color: rgba(237, 241, 245, 0.9);
+      color: #020617;
+    }
+    .mode-brands .theme-glass {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(2, 6, 23, 0.18);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      color: #020617;
+    }
+    .mode-brands .theme-card {
+      background: #ffffff;
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(2, 6, 23, 0.18);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      color: #020617;
+    }
+
+    /* FULL SCREEN 3 MOVING VIDEO ROWS STYLING */
+    .full-bg-container {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+      transition: opacity 0.4s ease;
+    }
+    .row-slot {
+      height: 33.33vh;
+      width: 100vw;
+      overflow: hidden;
+      position: relative;
+    }
+    .horizontal-marquee-row {
+      display: flex;
+      gap: 1rem;
+      width: max-content;
+      height: 100%;
+      will-change: transform;
+    }
+    .animate-slide-left {
+      animation: slideLeft 38s linear infinite;
+    }
+    .animate-slide-right {
+      animation: slideRight 44s linear infinite;
+    }
+    .animate-slide-left-fast {
+      animation: slideLeft 30s linear infinite;
+    }
+    @keyframes slideLeft {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes slideRight {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0%); }
+    }
+
+    /* macOS / iOS Segmented Control Toggle Switch */
+    .mac-segmented-control {
+      position: relative;
+      display: flex;
+      align-items: center;
+      padding: 4px;
+      border-radius: 999px;
+      width: 310px;
+      user-select: none;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      transition: background-color 0.4s ease, border-color 0.4s ease;
+    }
+    .mac-segmented-slider {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      width: 151px;
+      border-radius: 999px;
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.4s ease;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    /* ================= PURE TRANSPARENT FLOATING SOLAR SYSTEM ================= */
+    .solar-system-container {
+      position: relative;
+      width: 100%;
+      max-width: 900px;
+      height: 560px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      user-select: none;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+    .orbit-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px dashed rgba(255, 255, 255, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: spinOrbit linear infinite;
+    }
+    .mode-brands .orbit-ring {
+      border: 1px dashed rgba(2, 6, 23, 0.4);
+    }
+
+    @keyframes spinOrbit {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .planet {
+      position: absolute;
+      top: -8px;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .planet:hover {
+      transform: scale(2);
+      z-index: 50;
+    }
+
+    /* Ring effect for Saturn */
+    .saturn-ring {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 30px;
+      height: 10px;
+      border: 2px solid rgba(234, 179, 8, 0.95);
+      border-radius: 50%;
+      transform: translate(-50%, -50%) rotate(-25deg);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="mode-creators relative transition-colors duration-500" id="bodyRoot">
+
+  <!-- ==================== 1. FULL SCREEN 3 MOVING VIDEO ROWS BACKGROUND ==================== -->
+  <div class="full-bg-container pointer-events-auto" id="bgContainer">
+    
+    <div class="row-slot">
+      <div class="horizontal-marquee-row animate-slide-left" id="row1"></div>
+    </div>
+
+    <div class="row-slot">
+      <div class="horizontal-marquee-row animate-slide-right" id="row2"></div>
+    </div>
+
+    <div class="row-slot">
+      <div class="horizontal-marquee-row animate-slide-left-fast" id="row3"></div>
+    </div>
+
+    <!-- Vignette Background Overlay -->
+    <div class="absolute inset-0 bg-black/60 pointer-events-none transition-opacity duration-500" id="vignetteOverlay"></div>
+
+  </div>
+
+
+  <!-- ==================== 2. NAVIGATION BAR WITH STICKY TOP TOGGLE ==================== -->
+  <header class="fixed top-0 left-0 right-0 z-50 py-3 border-b transition-colors duration-500" id="navbarHeader">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+      
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-[#0145F2] p-[1.5px] shadow-md shadow-[#0145F2]/40">
+          <div class="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center font-display font-extrabold text-[#EDF1F5] text-sm tracking-tighter">
+            OL
+          </div>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-display text-xl font-extrabold tracking-tight" id="logoText">
+            ORBIT <span class="text-[#0145F2]">LABZ</span>
+          </span>
+          <span class="text-[9px] tracking-widest font-mono uppercase -mt-1 font-bold" id="logoSub">
+            PRODUCTION STUDIO
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden lg:flex items-center gap-8 px-6 py-2 rounded-full theme-glass text-xs font-bold" id="navLinksContainer">
+        <a href="#showcase" class="hover:text-[#0145F2] transition-colors">SHOWCASE</a>
+        <a href="#services" class="hover:text-[#0145F2] transition-colors">SERVICES</a>
+        <a href="#calculator" class="hover:text-[#0145F2] transition-colors">CALCULATOR</a>
+        <a href="#solar" class="hover:text-[#0145F2] transition-colors">SOLAR SYSTEM</a>
+      </nav>
+
+      <!-- Right Action CTA & TOP NAVBAR TOGGLE SWITCH -->
+      <div class="flex items-center gap-3">
+        
+        <!-- TOP NAVBAR macOS TOGGLE SWITCH -->
+        <div class="hidden sm:flex items-center gap-2 p-1 rounded-full border shadow-lg transition-colors duration-400" id="navToggleContainer">
+          <div class="relative flex items-center w-[210px] h-[32px] rounded-full p-1 transition-colors duration-400" id="navToggleTrack">
+            <div id="navSlider" class="absolute top-1 bottom-1 w-[101px] rounded-full transition-transform duration-300 bg-[#0145F2] shadow-md"></div>
+            <button onclick="setThemeMode('creators')" id="navBtnCreators" class="relative z-10 w-1/2 text-[11px] font-extrabold transition-colors">CREATORS</button>
+            <button onclick="setThemeMode('brands')" id="navBtnBrands" class="relative z-10 w-1/2 text-[11px] font-extrabold transition-colors">BRANDS</button>
+          </div>
+        </div>
+
+        <button onclick="openBookingModal()" class="px-4 py-2 rounded-xl font-display text-xs font-bold transition-all shadow-lg" id="navCtaBtn">
+          BOOK CALL
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+
+  <!-- ==================== 3. HERO SECTION ==================== -->
+  <section class="relative min-h-screen flex items-center justify-center pt-28 pb-16 px-4 z-10">
+    <div class="max-w-5xl mx-auto text-center flex flex-col items-center">
+      
+      <!-- Target Mode Badge -->
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full theme-glass text-xs font-bold shadow-lg mb-6" id="heroBadge">
+        <span class="w-2 h-2 rounded-full animate-ping bg-[#0145F2]" id="heroBadgeDot"></span>
+        <span class="font-mono uppercase tracking-wider font-bold" id="heroBadgeText">540M+ VIEWS GENERATED</span>
+        <span class="opacity-40">|</span>
+        <span id="heroBadgeSub" class="font-bold">Accepting New Partners</span>
+      </div>
+
+      <!-- Main Dynamic Headline -->
+      <h1 class="font-display text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight leading-[1.1] mb-6" id="heroHeadline">
+        <span id="heroMainLead">WE LAUNCH CONTENT</span> <br />
+        <span id="heroThemeHeading" class="px-6 py-2 rounded-2xl transition-all duration-400 inline-block mt-3 shadow-2xl">
+          FOR CREATORS
+        </span>
+      </h1>
+
+      <!-- Dynamic Subtitle -->
+      <p class="max-w-3xl text-base sm:text-lg font-bold leading-relaxed mb-8" id="heroSubtext">
+        The premier content production studio for high-growth creators, podcasts, and digital channels. Watch client videos playing continuously in the background!
+      </p>
+
+      <!-- Action Buttons Row -->
+      <div class="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto mb-6">
+        <button onclick="openBookingModal()" id="heroCtaPrimary" class="w-full sm:w-auto px-8 py-4 rounded-2xl font-display text-sm font-extrabold transition-all shadow-xl hover:scale-105">
+          GET FREE AUDIT & STRATEGY CALL
+        </button>
+        <a href="#showcase" id="heroCtaSecondary" class="w-full sm:w-auto px-8 py-4 rounded-2xl theme-glass font-display text-sm font-bold hover:opacity-80 transition-all flex items-center justify-center gap-2">
+          EXPLORE SHOWCASE
+        </a>
+      </div>
+
+      <!-- ==================== CLEAN macOS / iOS SEGMENTED CONTROL TOGGLE DIRECTLY UNDER EXPLORE SHOWCASE ==================== -->
+      <div class="mb-14">
+        <!-- macOS / iOS Segmented Control Pill Switch -->
+        <div class="mac-segmented-control" id="macControlBar">
+          <div id="macSlider" class="mac-segmented-slider bg-[#0145F2]"></div>
+          
+          <button onclick="setThemeMode('creators')" id="btnCreators" class="relative z-10 w-1/2 py-3 rounded-full text-xs font-extrabold tracking-wider transition-colors duration-300">
+            FOR CREATORS
+          </button>
+
+          <button onclick="setThemeMode('brands')" id="btnBrands" class="relative z-10 w-1/2 py-3 rounded-full text-xs font-extrabold tracking-wider transition-colors duration-300">
+            FOR BRANDS
+          </button>
+        </div>
+      </div>
+
+      <!-- Dynamic Stats Banner -->
+      <div class="w-full grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="theme-card p-5 rounded-2xl text-left">
+          <div class="text-2xl font-extrabold font-display" id="stat1Val">540M+</div>
+          <div class="text-xs font-bold mt-1 opacity-90" id="stat1Label">Total Creator Views</div>
+        </div>
+        <div class="theme-card p-5 rounded-2xl text-left">
+          <div class="text-2xl font-extrabold font-display" id="stat2Val">1,450+</div>
+          <div class="text-xs font-bold mt-1 opacity-90" id="stat2Label">Viral Shorts Edited</div>
+        </div>
+        <div class="theme-card p-5 rounded-2xl text-left">
+          <div class="text-2xl font-extrabold font-display" id="stat3Val">3.4x</div>
+          <div class="text-xs font-bold mt-1 opacity-90" id="stat3Label">Retention Boost</div>
+        </div>
+        <div class="theme-card p-5 rounded-2xl text-left">
+          <div class="text-2xl font-extrabold font-display" id="stat4Val">48+</div>
+          <div class="text-xs font-bold mt-1 opacity-90" id="stat4Label">Scaled Channels</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ==================== 4. SHOWCASE VAULT ==================== -->
+  <section id="showcase" class="relative py-24 px-4 max-w-7xl mx-auto z-10">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full theme-glass text-xs font-bold uppercase tracking-wider mb-4">
+          Production Vault
+        </div>
+        <h2 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight" id="showcaseHeading">
+          PROVEN VIRAL REELS & EDITS
+        </h2>
+      </div>
+      <p class="max-w-md text-sm font-bold opacity-95" id="showcaseSubtext">
+        Click any video tile to launch full high-definition video playback with retention breakdowns.
+      </p>
+    </div>
+
+    <!-- Video Grid Container -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="showcaseGrid"></div>
+  </section>
+
+
+  <!-- ==================== 5. DYNAMIC SERVICES ==================== -->
+  <section id="services" class="relative py-24 px-4 z-10 transition-colors duration-500">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <h2 class="font-display text-3xl sm:text-5xl font-extrabold" id="servicesTitle">
+          PRODUCTION PACKAGES FOR CREATORS
+        </h2>
+        <p class="mt-4 text-base font-bold opacity-95" id="servicesSubtitle">
+          Everything you need to step away from the editing timeline and scale your content machine.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8" id="servicesGrid"></div>
+    </div>
+  </section>
+
+
+  <!-- ==================== 6. DYNAMIC ROI CALCULATOR ==================== -->
+  <section id="calculator" class="relative py-24 px-4 max-w-5xl mx-auto z-10 mb-16">
+    <div class="theme-glass rounded-3xl p-8 border shadow-xl">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <h2 class="font-display text-3xl font-extrabold" id="calcHeading">
+          CREATOR GROWTH & ROI CALCULATOR
+        </h2>
+        <p class="mt-2 text-sm font-bold opacity-95" id="calcSubtext">Drag the slider to estimate projected monthly view growth with Orbit Labz.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+        <div class="space-y-6 theme-card p-6 rounded-2xl">
+          <div>
+            <label class="text-xs font-bold block mb-2 font-mono uppercase" id="calcLabel">CURRENT MONTHLY VIEWS:</label>
+            <input type="range" id="viewsRange" min="20000" max="2000000" step="10000" value="150000" oninput="updateCalculator()" class="w-full h-2 bg-slate-400 rounded-lg appearance-none cursor-pointer accent-[#0145F2]" />
+            <div class="text-right text-sm font-bold font-mono mt-2 text-[#0145F2]" id="currentViewsVal">150K Views</div>
+          </div>
+        </div>
+
+        <div class="theme-card p-6 rounded-2xl text-center border">
+          <span class="text-xs font-bold uppercase tracking-widest font-mono text-[#0145F2]" id="calcOutputTitle">PROJECTED MONTHLY LIFT</span>
+          <div class="text-4xl font-extrabold font-display mt-2 mb-2" id="projectedViewsVal">630K</div>
+          <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-bold" id="liftVal">+480K New Growth / Mo</span>
+          <button onclick="openBookingModal()" id="calcCtaBtn" class="mt-6 w-full py-3.5 rounded-xl font-display text-xs font-extrabold transition-all shadow-lg">
+            GET STRATEGY BREAKDOWN →
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== 7. FOOTER ==================== -->
+  <footer class="relative border-t py-12 px-4 text-center text-xs z-10 font-bold opacity-90">
+    <p class="font-display text-lg font-bold mb-2">ORBIT LABZ MEDIA</p>
+    <p>© 2026 Orbit Labz Content Studio. All rights reserved.</p>
+  </footer>
+
+
+  <!-- ==================== 8. PURE TRANSPARENT WORKING SOLAR SYSTEM AT THE ABSOLUTE BOTTOM ==================== -->
+  <section id="solar" class="relative py-16 px-4 max-w-6xl mx-auto z-10 overflow-hidden mt-4">
+    <div class="text-center max-w-3xl mx-auto mb-8">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full theme-glass text-xs font-bold font-mono uppercase mb-3">
+        Interactive Orbit Engine
+      </div>
+      <h2 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight" id="solarTitle">
+        ORBIT LABZ SOLAR SYSTEM
+      </h2>
+      <p class="mt-3 text-sm font-bold opacity-90" id="solarSubtitle">
+        Hover or click any orbiting planet to inspect real-time orbit velocity & content scaling dynamics.
+      </p>
+      
+      <!-- Speed Controls -->
+      <div class="mt-6 inline-flex items-center gap-3 px-4 py-2 rounded-full theme-glass text-xs font-bold">
+        <span class="font-mono text-[11px] opacity-75">ORBIT SPEED:</span>
+        <button onclick="setOrbitSpeed(0)" class="px-2.5 py-1 rounded-lg bg-slate-800 text-white hover:bg-slate-700">PAUSE</button>
+        <button onclick="setOrbitSpeed(1)" class="px-2.5 py-1 rounded-lg bg-[#0145F2] text-white">1x REAL</button>
+        <button onclick="setOrbitSpeed(2.5)" class="px-2.5 py-1 rounded-lg bg-slate-800 text-white hover:bg-slate-700">2.5x BOOST</button>
+        <button onclick="setOrbitSpeed(5)" class="px-2.5 py-1 rounded-lg bg-slate-800 text-white hover:bg-slate-700">5x WARP</button>
+      </div>
+    </div>
+
+    <!-- PURE TRANSPARENT SOLAR SYSTEM ORBIT CONTAINER -->
+    <div class="solar-system-container relative">
+      
+      <!-- CENTRAL GLOWING SUN -->
+      <div class="w-16 h-16 rounded-full bg-gradient-to-r from-amber-300 via-orange-400 to-yellow-500 shadow-[0_0_80px_rgba(251,191,36,1)] flex items-center justify-center font-display text-[10px] font-black text-slate-950 uppercase tracking-tighter cursor-pointer z-20 hover:scale-110 transition-transform" onclick="selectPlanet('Sun')">
+        SUN
+      </div>
+
+      <!-- PLANET ORBIT RINGS -->
+      
+      <!-- 1. MERCURY -->
+      <div class="orbit-ring w-[100px] h-[100px]" id="orbitMercury" style="animation-duration: 9s;">
+        <div class="planet w-3.5 h-3.5 bg-amber-200 shadow-[0_0_10px_#fde68a]" title="Mercury" onclick="selectPlanet('Mercury')"></div>
+      </div>
+
+      <!-- 2. VENUS -->
+      <div class="orbit-ring w-[155px] h-[155px]" id="orbitVenus" style="animation-duration: 15s;">
+        <div class="planet w-4.5 h-4.5 bg-amber-400 shadow-[0_0_12px_#fbbf24]" title="Venus" onclick="selectPlanet('Venus')"></div>
+      </div>
+
+      <!-- 3. EARTH -->
+      <div class="orbit-ring w-[220px] h-[220px]" id="orbitEarth" style="animation-duration: 22s;">
+        <div class="planet w-5 h-5 bg-cyan-400 shadow-[0_0_14px_#22d3ee]" title="Earth" onclick="selectPlanet('Earth')"></div>
+      </div>
+
+      <!-- 4. MARS -->
+      <div class="orbit-ring w-[285px] h-[285px]" id="orbitMars" style="animation-duration: 28s;">
+        <div class="planet w-4 h-4 bg-rose-500 shadow-[0_0_12px_#f43f5e]" title="Mars" onclick="selectPlanet('Mars')"></div>
+      </div>
+
+      <!-- 5. JUPITER -->
+      <div class="orbit-ring w-[360px] h-[360px]" id="orbitJupiter" style="animation-duration: 38s;">
+        <div class="planet w-7.5 h-7.5 bg-amber-600 shadow-[0_0_16px_#d97706]" title="Jupiter" onclick="selectPlanet('Jupiter')"></div>
+      </div>
+
+      <!-- 6. SATURN -->
+      <div class="orbit-ring w-[430px] h-[430px]" id="orbitSaturn" style="animation-duration: 48s;">
+        <div class="planet w-6.5 h-6.5 bg-yellow-600 shadow-[0_0_14px_#ca8a04]" title="Saturn" onclick="selectPlanet('Saturn')">
+          <div class="saturn-ring"></div>
+        </div>
+      </div>
+
+      <!-- 7. URANUS -->
+      <div class="orbit-ring w-[495px] h-[495px]" id="orbitUranus" style="animation-duration: 58s;">
+        <div class="planet w-5.5 h-5.5 bg-teal-300 shadow-[0_0_14px_#5eead4]" title="Uranus" onclick="selectPlanet('Uranus')"></div>
+      </div>
+
+      <!-- 8. NEPTUNE (ELECTRIC BLUE) -->
+      <div class="orbit-ring w-[550px] h-[550px]" id="orbitNeptune" style="animation-duration: 68s;">
+        <div class="planet w-5.5 h-5.5 bg-[#0145F2] shadow-[0_0_18px_#0145F2]" title="Neptune" onclick="selectPlanet('Neptune')"></div>
+      </div>
+
+      <!-- PLANET INFO POPOVER CARD -->
+      <div id="planetCard" class="absolute bottom-4 left-4 right-4 sm:left-auto sm:right-4 sm:w-72 theme-card p-4 rounded-2xl border shadow-xl z-30 transition-all duration-300">
+        <h4 class="font-display text-base font-extrabold text-[#0145F2] uppercase" id="pCardName">EARTH</h4>
+        <div class="text-[11px] font-mono mt-1 space-y-1 opacity-90">
+          <p id="pCardDist">Distance: 149.6 Million km</p>
+          <p id="pCardSpeed">Orbit Velocity: 29.78 km/s</p>
+          <p id="pCardRole" class="text-xs font-bold text-[#0145F2] mt-2">Orbit Labz Viral Content Benchmark</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- VERY BOTTOM CREDITS -->
+    <div class="text-center mt-8 text-[11px] font-mono opacity-70">
+      <p>ORBIT LABZ SOLAR ENGINE • POWERED BY ELECTRIC BLUE (#0145F2) & CANVAS CLOUD (#EDF1F5)</p>
+    </div>
+  </section>
+
+
+  <!-- ==================== 9. LIGHTBOX VIDEO MODAL ==================== -->
+  <div id="videoModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/90 backdrop-blur-xl">
+    <div class="relative w-full max-w-4xl bg-[#090a12] text-[#EDF1F5] rounded-3xl border border-white/20 p-6">
+      <button onclick="closeVideoModal()" class="absolute top-4 right-4 p-2 rounded-full bg-white/10 text-[#EDF1F5] hover:bg-white/20 z-20">✕</button>
+      <h3 class="text-xl font-bold font-display mb-1 text-[#EDF1F5]" id="modalTitle">Video Details</h3>
+      <p class="text-xs text-slate-300 font-mono mb-4" id="modalClient">Client Project</p>
+      
+      <div class="aspect-video max-h-[60vh] w-full mx-auto bg-black rounded-2xl overflow-hidden relative flex flex-col items-center justify-center text-center">
+        <div id="modalMedia" class="w-full h-full"></div>
+      </div>
+
+      <p class="text-xs text-slate-300 mt-4 leading-relaxed" id="modalDesc"></p>
+      <button onclick="closeVideoModal(); openBookingModal();" class="mt-4 w-full py-3.5 rounded-xl bg-[#0145F2] hover:bg-[#0038cb] text-[#EDF1F5] font-bold text-xs shadow-lg">
+        GET SIMILAR EDIT FOR YOUR BRAND
+      </button>
+    </div>
+  </div>
+
+
+  <!-- ==================== 10. BOOKING MODAL ==================== -->
+  <div id="bookingModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/90 backdrop-blur-xl">
+    <div class="relative w-full max-w-lg bg-[#0a0b14] text-[#EDF1F5] rounded-3xl border border-white/20 p-6 sm:p-8">
+      <button onclick="closeBookingModal()" class="absolute top-4 right-4 p-2 rounded-full bg-white/10 text-[#EDF1F5]">✕</button>
+      
+      <div id="formContent">
+        <h3 class="text-2xl font-bold font-display text-center mb-2 text-[#EDF1F5]" id="bookingModalHeading">BOOK STRATEGY AUDIT</h3>
+        <p class="text-xs text-slate-400 text-center mb-6" id="bookingModalSub">Let's construct a 90-day viral roadmap.</p>
+        
+        <form onsubmit="handleFormSubmit(event)" class="space-y-4">
+          <input type="text" required placeholder="Your Name" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-white/10 text-sm text-[#EDF1F5] focus:outline-none focus:border-[#0145F2]" />
+          <input type="email" required placeholder="Work Email" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-white/10 text-sm text-[#EDF1F5] focus:outline-none focus:border-[#0145F2]" />
+          <input type="text" required placeholder="Channel or Website Link" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-white/10 text-sm text-[#EDF1F5] focus:outline-none focus:border-[#0145F2]" />
+          <button type="submit" id="bookingSubmitBtn" class="w-full py-4 rounded-xl bg-[#0145F2] hover:bg-[#0038cb] text-[#EDF1F5] font-display text-sm font-bold transition-all">
+            SUBMIT & SCHEDULE CALL
+          </button>
+        </form>
+      </div>
+
+      <div id="formSuccess" class="hidden text-center py-8">
+        <h3 class="text-xl font-bold text-[#EDF1F5] mb-2">AUDIT REQUEST RECEIVED!</h3>
+        <p class="text-xs text-slate-300 mb-6">Our lead strategist will review your channel and email you within 4 hours.</p>
+        <button onclick="closeBookingModal()" class="px-6 py-2.5 rounded-xl bg-white/10 text-xs font-bold text-[#EDF1F5]">CLOSE</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ==================== 11. DYNAMIC JAVASCRIPT LOGIC ==================== -->
+  <script>
+    let currentTheme = 'creators'; // 'creators' | 'brands'
+    let currentSpeedMult = 1;
+
+    const PLANET_DATA = {
+      Sun: { dist: "Center Core (0 km)", speed: "Radiant Light Core", role: "Orbit Labz Production Hub" },
+      Mercury: { dist: "57.9 Million km", speed: "47.36 km/s", role: "Ultra-Fast 9:16 Shorts Pipeline" },
+      Venus: { dist: "108.2 Million km", speed: "35.02 km/s", role: "High-Engagement Podcast Clips" },
+      Earth: { dist: "149.6 Million km", speed: "29.78 km/s", role: "Core Channel Growth Benchmark" },
+      Mars: { dist: "227.9 Million km", speed: "24.07 km/s", role: "High-Converting Commercial Ads" },
+      Jupiter: { dist: "778.6 Million km", speed: "13.07 km/s", role: "Long-Form Documentary Masterclass" },
+      Saturn: { dist: "1.433 Billion km", speed: "9.68 km/s", role: "Enterprise SaaS Motion Graphics" },
+      Uranus: { dist: "2.872 Billion km", speed: "6.80 km/s", role: "3D Unreal Engine VFX Trailers" },
+      Neptune: { dist: "4.495 Billion km", speed: "5.43 km/s", role: "Electric Blue (#0145F2) Branding Core" }
+    };
+
+    const CREATOR_VIDEOS = [
+      { id: "c1", title: "AI Tech Founder Interview", client: "Lex Fridman Style", views: "4.8M Views", videoUrl: "https://assets.mixkit.co/videos/preview/mixkit-futuristic-robotic-arm-working-in-a-laboratory-42898-large.mp4", posterUrl: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80", description: "High-paced podcast extraction with custom dynamic typography and kinetic sound design." },
+      { id: "c2", title: "Cyberpunk Next-Gen VFX", client: "Orbit Studios", views: "12.5M Views", videoUrl: "https://assets.mixkit.co/videos/preview/mixkit-hands-holding-a-smartphone-with-a-green-screen-41541-large.mp4", posterUrl: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=800&q=80", description: "Unreal Engine 5 teaser edited with fast pacing for social viral hooks." },
+      { id: "c3", title: "$10M SaaS Scale Secrets", client: "Hormozi Style Growth", views: "8.9M Views", videoUrl: "https://assets.mixkit.co/videos/preview/mixkit-young-man-playing-a-video-game-41551-large.mp4", posterUrl: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80", description: "Dynamic captions, fast-cut B-roll, visual graphic pops, and pattern interrupts." }
+    ];
+
+    const CREATOR_SERVICES = [
+      { title: "Short-Form Viral Reels & TikToks", badge: "MOST POPULAR", desc: "Hyper-engaging 9:16 videos with dynamic animated captions, sound design, pattern interrupts, and 85%+ retention hooks." },
+      { title: "YouTube Long-Form Masterclass", badge: "HIGH GROWTH", desc: "Documentary & studio grade long-form editing that turns casual viewers into loyal subscribers and maximizes watch time RPM." },
+      { title: "Podcast Highlight Extraction", badge: "VIRAL CLIPS", desc: "Multi-camera audio mixing, custom kinetic text animations, and high energy background beats." },
+      { title: "Full Channel Growth & Scripting", badge: "ALL-IN-ONE", desc: "End-to-end strategy: topic research, retention script writing, title/thumbnail testing, and automated publishing." }
+    ];
+
+    const BRAND_VIDEOS = [
+      { id: "b1", title: "Apex Hypercar Stealth Commercial", client: "Apex Motors", views: "15.4M Ad Impressions", videoUrl: "https://assets.mixkit.co/videos/preview/mixkit-sports-car-driving-fast-on-a-road-42513-large.mp4", posterUrl: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80", description: "High-octane luxury commercial ad cut to heavy bass drops with speed ramps and metallic UI." },
+      { id: "b2", title: "Global SaaS Financial Analytics Demo", client: "Web3 Capital", views: "6.2M Impressions", videoUrl: "https://assets.mixkit.co/videos/preview/mixkit-financial-charts-and-graphs-on-a-digital-display-42894-large.mp4", posterUrl: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=800&q=80", description: "Corporate SaaS product demo with animated 3D motion graphics." },
+      { id: "b3", title: "BioTech Corporate AI Teaser", client: "BioTech Corp", views: "9.1M Impressions", videoUrl: "https://assets.mixkit.co/videos/preview/mixkit-digital-animation-of-screens-and-code-42897-large.mp4", posterUrl: "https://images.unsplash.com/photo-1507413245164-6160d8298b31?auto=format&fit=crop&w=800&q=80", description: "Futuristic corporate brand teaser with holographic UI and sound engineering." }
+    ];
+
+    const BRAND_SERVICES = [
+      { title: "B2B Commercial & Social Ad Campaigns", badge: "ENTERPRISE ADS", desc: "High-converting video ads engineered for Meta, YouTube, and LinkedIn that lower CAC and boost ROAS." },
+      { title: "SaaS Product Demos & 3D Motion", badge: "PRODUCT TEASERS", desc: "3D animation, holographic UI, and sleek motion graphics that make complex enterprise software feel magical." },
+      { title: "Corporate Storytelling & Case Studies", badge: "BRAND TRUST", desc: "Cinematic customer success stories and founder documentary videos that build high-ticket client trust." },
+      { title: "Turnkey Brand Video Studio Team", badge: "MANAGED STUDIO", desc: "Turnkey video production studio team managing scriptwriting, shooting guidelines, editing, and distribution." }
+    ];
+
+    function setOrbitSpeed(mult) {
+      currentSpeedMult = mult;
+      const baseSpeeds = {
+        orbitMercury: 9,
+        orbitVenus: 15,
+        orbitEarth: 22,
+        orbitMars: 28,
+        orbitJupiter: 38,
+        orbitSaturn: 48,
+        orbitUranus: 58,
+        orbitNeptune: 68
+      };
+
+      for (let key in baseSpeeds) {
+        const elem = document.getElementById(key);
+        if (elem) {
+          if (mult === 0) {
+            elem.style.animationPlayState = "paused";
+          } else {
+            elem.style.animationPlayState = "running";
+            elem.style.animationDuration = (baseSpeeds[key] / mult) + "s";
+          }
+        }
+      }
+    }
+
+    function selectPlanet(name) {
+      const data = PLANET_DATA[name] || PLANET_DATA['Earth'];
+      document.getElementById('pCardName').innerText = name;
+      document.getElementById('pCardDist').innerText = "Distance: " + data.dist;
+      document.getElementById('pCardSpeed').innerText = "Orbit Velocity: " + data.speed;
+      document.getElementById('pCardRole').innerText = data.role;
+    }
+
+    function setThemeMode(mode) {
+      currentTheme = mode;
+      applyTheme();
+    }
+
+    function applyTheme() {
+      const body = document.getElementById('bodyRoot');
+      const logoText = document.getElementById('logoText');
+      const logoSub = document.getElementById('logoSub');
+      const navbarHeader = document.getElementById('navbarHeader');
+      const navLinksContainer = document.getElementById('navLinksContainer');
+
+      const macControlBar = document.getElementById('macControlBar');
+      const macSlider = document.getElementById('macSlider');
+      const btnCreators = document.getElementById('btnCreators');
+      const btnBrands = document.getElementById('btnBrands');
+
+      const navToggleContainer = document.getElementById('navToggleContainer');
+      const navToggleTrack = document.getElementById('navToggleTrack');
+      const navSlider = document.getElementById('navSlider');
+      const navBtnCreators = document.getElementById('navBtnCreators');
+      const navBtnBrands = document.getElementById('navBtnBrands');
+
+      const heroHeadline = document.getElementById('heroHeadline');
+      const heroHeading = document.getElementById('heroThemeHeading');
+      const heroSub = document.getElementById('heroSubtext');
+      const heroBadgeText = document.getElementById('heroBadgeText');
+      const heroBadgeDot = document.getElementById('heroBadgeDot');
+
+      const navCta = document.getElementById('navCtaBtn');
+      const heroCtaPrimary = document.getElementById('heroCtaPrimary');
+      const heroCtaSecondary = document.getElementById('heroCtaSecondary');
+
+      const stat1Val = document.getElementById('stat1Val');
+      const stat1Label = document.getElementById('stat1Label');
+      const stat2Val = document.getElementById('stat2Val');
+      const stat2Label = document.getElementById('stat2Label');
+      const stat3Val = document.getElementById('stat3Val');
+      const stat3Label = document.getElementById('stat3Label');
+      const stat4Val = document.getElementById('stat4Val');
+      const stat4Label = document.getElementById('stat4Label');
+
+      const showcaseHeading = document.getElementById('showcaseHeading');
+      const showcaseSubtext = document.getElementById('showcaseSubtext');
+      const servicesTitle = document.getElementById('servicesTitle');
+      const servicesSubtitle = document.getElementById('servicesSubtitle');
+
+      const calcHeading = document.getElementById('calcHeading');
+      const calcSubtext = document.getElementById('calcSubtext');
+      const calcLabel = document.getElementById('calcLabel');
+      const calcCtaBtn = document.getElementById('calcCtaBtn');
+
+      const solarTitle = document.getElementById('solarTitle');
+      const solarSubtitle = document.getElementById('solarSubtitle');
+
+      if (currentTheme === 'creators') {
+        // ================= CREATORS MODE (BLACK THEME - CLEAN & SHADOWLESS) =================
+        body.className = "mode-creators relative transition-colors duration-500";
+        
+        logoText.className = "font-display text-xl font-extrabold tracking-tight text-[#EDF1F5]";
+        logoSub.className = "text-[9px] tracking-widest font-mono uppercase -mt-1 font-bold text-slate-200";
+        navbarHeader.className = "fixed top-0 left-0 right-0 z-50 py-3 border-b border-white/20 transition-colors duration-500 bg-black/60 backdrop-blur-md";
+        navLinksContainer.className = "hidden lg:flex items-center gap-8 px-6 py-2 rounded-full theme-glass text-xs font-bold text-[#EDF1F5]";
+
+        // Segmented Controls (Creators Active)
+        if (macControlBar) macControlBar.className = "mac-segmented-control bg-slate-950/95 border border-white/30";
+        if (macSlider) {
+          macSlider.style.transform = "translateX(0px)";
+          macSlider.className = "mac-segmented-slider bg-[#0145F2]";
+        }
+        if (btnCreators) btnCreators.className = "relative z-10 w-1/2 py-3 rounded-full text-xs font-extrabold tracking-wider transition-colors duration-300 text-[#EDF1F5]";
+        if (btnBrands) btnBrands.className = "relative z-10 w-1/2 py-3 rounded-full text-xs font-extrabold tracking-wider transition-colors duration-300 text-slate-300 hover:text-[#EDF1F5]";
+
+        if (navToggleContainer) navToggleContainer.className = "hidden sm:flex items-center gap-2 p-1 rounded-full bg-slate-950/95 border border-white/30 shadow-lg";
+        if (navToggleTrack) navToggleTrack.className = "relative flex items-center w-[210px] h-[32px] bg-black/90 rounded-full p-1";
+        if (navSlider) {
+          navSlider.style.transform = "translateX(0px)";
+          navSlider.className = "absolute top-1 bottom-1 w-[101px] rounded-full transition-transform duration-300 bg-[#0145F2] shadow-md";
+        }
+        if (navBtnCreators) navBtnCreators.className = "relative z-10 w-1/2 text-[11px] font-extrabold text-[#EDF1F5]";
+        if (navBtnBrands) navBtnBrands.className = "relative z-10 w-1/2 text-[11px] font-extrabold text-slate-300 hover:text-[#EDF1F5]";
+
+        // HERO HEADLINE CLEAN (CREATORS)
+        heroHeadline.className = "font-display text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight leading-[1.1] mb-6 text-white";
+        heroHeading.innerText = "FOR CREATORS";
+        heroHeading.className = "bg-[#0145F2] text-[#EDF1F5] font-extrabold px-6 py-2 rounded-2xl inline-block mt-3 shadow-xl";
+
+        // Matter & Subtext Updates
+        heroBadgeText.innerText = "540M+ VIEWS GENERATED FOR CREATORS";
+        heroBadgeDot.className = "w-2 h-2 rounded-full bg-[#0145F2] animate-ping";
+        heroSub.innerText = "The premier content production studio for high-growth creators, podcasts, and digital channels. Watch client videos playing continuously in the background!";
+        heroSub.className = "max-w-3xl text-base sm:text-lg font-bold leading-relaxed mb-8 text-[#EDF1F5]";
+
+        stat1Val.innerText = "540M+";
+        stat1Label.innerText = "Total Creator Views";
+        stat2Val.innerText = "1,450+";
+        stat2Label.innerText = "Viral Shorts Edited";
+        stat3Val.innerText = "3.4x";
+        stat3Label.innerText = "Retention Boost";
+        stat4Val.innerText = "48+";
+        stat4Label.innerText = "Scaled Channels";
+
+        // Buttons Styling
+        navCta.className = "px-4 py-2 rounded-xl font-display text-xs font-bold bg-[#0145F2] hover:bg-[#0038cb] text-[#EDF1F5] shadow-lg transition-all";
+        heroCtaPrimary.className = "w-full sm:w-auto px-8 py-4 rounded-2xl font-display text-sm font-extrabold bg-[#0145F2] hover:bg-[#0038cb] text-[#EDF1F5] shadow-xl transition-all";
+        heroCtaSecondary.className = "w-full sm:w-auto px-8 py-4 rounded-2xl theme-glass font-display text-sm font-bold text-[#EDF1F5] hover:bg-white/20 transition-all flex items-center justify-center gap-2 border border-white/30";
+
+        showcaseHeading.innerText = "PROVEN VIRAL REELS & EDITS";
+        showcaseHeading.className = "font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-[#EDF1F5]";
+        showcaseSubtext.innerText = "Click any video tile to launch full high-definition video playback with retention breakdowns.";
+        showcaseSubtext.className = "max-w-md text-sm font-bold text-[#EDF1F5] opacity-95";
+
+        servicesTitle.innerText = "PRODUCTION PACKAGES FOR CREATORS";
+        servicesTitle.className = "font-display text-3xl sm:text-5xl font-extrabold text-[#EDF1F5]";
+        servicesSubtitle.innerText = "Everything you need to step away from the editing timeline and scale your channel machine.";
+        servicesSubtitle.className = "mt-4 text-base font-bold text-[#EDF1F5] opacity-95";
+
+        calcHeading.innerText = "CREATOR GROWTH & ROI CALCULATOR";
+        calcHeading.className = "font-display text-3xl font-extrabold text-[#EDF1F5]";
+        calcSubtext.innerText = "Drag the slider to estimate projected monthly view growth with Orbit Labz.";
+        calcSubtext.className = "mt-2 text-sm font-bold text-[#EDF1F5] opacity-95";
+        calcLabel.innerText = "CURRENT MONTHLY CREATOR VIEWS:";
+        calcLabel.className = "text-xs font-bold block mb-2 font-mono uppercase text-[#EDF1F5]";
+        calcCtaBtn.className = "mt-6 w-full py-3.5 rounded-xl font-display text-xs font-extrabold bg-[#0145F2] hover:bg-[#0038cb] text-[#EDF1F5] transition-all shadow-lg";
+
+        solarTitle.className = "font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-[#EDF1F5]";
+        solarSubtitle.className = "mt-3 text-sm font-bold text-[#EDF1F5] opacity-90";
+
+      } else {
+        // ================= BRANDS MODE (CANVAS CLOUD #EDF1F5 LIGHT THEME - CLEAN & SHADOWLESS) =================
+        body.className = "mode-brands relative transition-colors duration-500";
+        
+        logoText.className = "font-display text-xl font-extrabold tracking-tight text-[#020617]";
+        logoSub.className = "text-[9px] tracking-widest font-mono uppercase -mt-1 font-bold text-slate-900";
+        navbarHeader.className = "fixed top-0 left-0 right-0 z-50 py-3 border-b border-slate-300 transition-colors duration-500 bg-[#EDF1F5]/95 backdrop-blur-md shadow-sm";
+        navLinksContainer.className = "hidden lg:flex items-center gap-8 px-6 py-2 rounded-full theme-glass text-xs font-extrabold text-[#020617]";
+
+        // Segmented Controls (Brands Active)
+        if (macControlBar) macControlBar.className = "mac-segmented-control bg-slate-300 border border-slate-400 shadow-md";
+        if (macSlider) {
+          macSlider.style.transform = "translateX(151px)";
+          macSlider.className = "mac-segmented-slider bg-[#0145F2]";
+        }
+        if (btnCreators) btnCreators.className = "relative z-10 w-1/2 py-3 rounded-full text-xs font-extrabold tracking-wider transition-colors duration-300 text-slate-900 hover:text-black";
+        if (btnBrands) btnBrands.className = "relative z-10 w-1/2 py-3 rounded-full text-xs font-extrabold tracking-wider transition-colors duration-300 text-[#EDF1F5] font-extrabold";
+
+        if (navToggleContainer) navToggleContainer.className = "hidden sm:flex items-center gap-2 p-1 rounded-full bg-slate-300 border border-slate-400 shadow-md";
+        if (navToggleTrack) navToggleTrack.className = "relative flex items-center w-[210px] h-[32px] bg-slate-400/60 rounded-full p-1";
+        if (navSlider) {
+          navSlider.style.transform = "translateX(101px)";
+          navSlider.className = "absolute top-1 bottom-1 w-[101px] rounded-full transition-transform duration-300 bg-[#0145F2] shadow-md";
+        }
+        if (navBtnCreators) navBtnCreators.className = "relative z-10 w-1/2 text-[11px] font-extrabold text-slate-900 hover:text-black";
+        if (navBtnBrands) navBtnBrands.className = "relative z-10 w-1/2 text-[11px] font-extrabold text-[#EDF1F5]";
+
+        // HERO HEADLINE CLEAN (BRANDS)
+        heroHeadline.className = "font-display text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight leading-[1.1] mb-6 text-[#020617]";
+        heroHeading.innerText = "FOR BRANDS";
+        heroHeading.className = "bg-[#0145F2] text-[#EDF1F5] font-extrabold px-6 py-2 rounded-2xl shadow-xl inline-block mt-3";
+
+        // Matter & Subtext Updates
+        heroBadgeText.innerText = "$42M+ AD REVENUE GENERATED FOR BRANDS";
+        heroBadgeDot.className = "w-2 h-2 rounded-full bg-[#0145F2] animate-ping";
+        heroSub.innerText = "Turnkey commercial video advertising & product video production for SaaS, e-commerce, and enterprise B2B brands. Lower CAC and scale ROAS.";
+        heroSub.className = "max-w-3xl text-base sm:text-lg font-extrabold leading-relaxed mb-8 text-[#020617]";
+
+        stat1Val.innerText = "$42M+";
+        stat1Label.innerText = "Ad Revenue Generated";
+        stat2Val.innerText = "380+";
+        stat2Label.innerText = "Brand Campaigns Launched";
+        stat3Val.innerText = "-42%";
+        stat3Label.innerText = "CAC Reduction";
+        stat4Val.innerText = "65+";
+        stat4Label.innerText = "Enterprise Brands";
+
+        // Buttons Styling
+        navCta.className = "px-4 py-2 rounded-xl font-display text-xs font-bold bg-[#0145F2] text-[#EDF1F5] hover:bg-[#0038cb] shadow-md transition-all";
+        heroCtaPrimary.className = "w-full sm:w-auto px-8 py-4 rounded-2xl font-display text-sm font-extrabold bg-[#0145F2] text-[#EDF1F5] hover:bg-[#0038cb] shadow-xl transition-all";
+        heroCtaSecondary.className = "w-full sm:w-auto px-8 py-4 rounded-2xl theme-glass font-display text-sm font-extrabold text-[#020617] hover:bg-[#EDF1F5]/90 transition-all flex items-center justify-center gap-2 border border-slate-400/80";
+
+        showcaseHeading.innerText = "COMMERCIAL BRAND CAMPAIGNS";
+        showcaseHeading.className = "font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-[#020617]";
+        showcaseSubtext.innerText = "Inspect high-converting B2B video ads, SaaS product demos, and customer story films.";
+        showcaseSubtext.className = "max-w-md text-sm font-extrabold text-[#020617]";
+
+        servicesTitle.innerText = "ENTERPRISE SOLUTIONS FOR BRANDS";
+        servicesTitle.className = "font-display text-3xl sm:text-5xl font-extrabold text-[#020617]";
+        servicesSubtitle.innerText = "Turnkey video production pipelines designed to lower CAC and boost sales conversion.";
+        servicesSubtitle.className = "mt-4 text-base font-extrabold text-[#020617]";
+
+        calcHeading.innerText = "BRAND ROAS & REVENUE CALCULATOR";
+        calcHeading.className = "font-display text-3xl font-extrabold text-[#020617]";
+        calcSubtext.innerText = "Drag the slider to estimate projected monthly ad revenue lift with Orbit Labz.";
+        calcSubtext.className = "mt-2 text-sm font-extrabold text-[#020617]";
+        calcLabel.innerText = "ESTIMATED MONTHLY AD IMPRESSIONS:";
+        calcLabel.className = "text-xs font-extrabold block mb-2 font-mono uppercase text-[#020617]";
+        calcCtaBtn.className = "mt-6 w-full py-3.5 rounded-xl font-display text-xs font-extrabold bg-[#0145F2] text-[#EDF1F5] hover:bg-[#0038cb] transition-all shadow-md";
+
+        solarTitle.className = "font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-[#020617]";
+        solarSubtitle.className = "mt-3 text-sm font-extrabold text-[#020617]";
+      }
+
+      renderMarquee();
+      renderShowcaseGrid();
+      renderServicesGrid();
+      updateCalculator();
+    }
+
+    function renderMarquee() {
+      const row1 = document.getElementById('row1');
+      const row2 = document.getElementById('row2');
+      const row3 = document.getElementById('row3');
+
+      const activeList = (currentTheme === 'creators') ? CREATOR_VIDEOS : BRAND_VIDEOS;
+      const list1 = activeList.concat(activeList).concat(activeList);
+      const list2 = activeList.slice().reverse().concat(activeList.slice().reverse());
+      const list3 = activeList.slice(1).concat(activeList).concat(activeList);
+
+      const createCard = (v) => `
+        <div onclick="openVideoModal('${v.id}')" class="relative cursor-pointer rounded-2xl overflow-hidden bg-slate-900 border border-white/10 shadow-2xl transition-all duration-300 hover:scale-105 group h-full aspect-video flex-shrink-0">
+          <div class="relative w-full h-full overflow-hidden bg-black">
+            <video src="${v.videoUrl}" poster="${v.posterUrl}" autoPlay loop muted playsInline class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 filter brightness-90"></video>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+            <div class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/70 border border-white/10 text-[#EDF1F5] text-xs font-mono font-bold">
+              ${v.views}
+            </div>
+            <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between">
+              <p class="text-xs font-bold text-[#EDF1F5] truncate">${v.title}</p>
+              <span class="text-xs font-mono font-bold bg-[#0145F2] px-2 py-0.5 rounded text-[#EDF1F5] shadow">PLAY</span>
+            </div>
+          </div>
+        </div>
+      `;
+
+      if (row1) row1.innerHTML = list1.map(createCard).join('');
+      if (row2) row2.innerHTML = list2.map(createCard).join('');
+      if (row3) row3.innerHTML = list3.map(createCard).join('');
+    }
+
+    function renderShowcaseGrid() {
+      const grid = document.getElementById('showcaseGrid');
+      if (!grid) return;
+      const activeList = (currentTheme === 'creators') ? CREATOR_VIDEOS : BRAND_VIDEOS;
+
+      grid.innerHTML = activeList.map(v => `
+        <div onclick="openVideoModal('${v.id}')" class="theme-card rounded-2xl overflow-hidden cursor-pointer group hover:scale-[1.02] transition-all">
+          <div class="relative aspect-video w-full bg-slate-950">
+            <video src="${v.videoUrl}" poster="${v.posterUrl}" autoPlay loop muted playsInline class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 opacity-90"></video>
+            <div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent"></div>
+            <div class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/70 border border-white/10 text-[#EDF1F5] text-xs font-bold">
+              ${v.views}
+            </div>
+            <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+              <div class="w-12 h-12 rounded-full bg-[#0145F2] text-[#EDF1F5] flex items-center justify-center shadow-lg font-bold">PLAY</div>
+            </div>
+            <div class="absolute bottom-0 inset-x-0 p-4 text-white">
+              <span class="text-[10px] font-mono uppercase font-bold text-[#EDF1F5] opacity-90">${v.client}</span>
+              <h3 class="text-sm font-bold transition-colors mt-0.5 text-[#EDF1F5]">${v.title}</h3>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderServicesGrid() {
+      const grid = document.getElementById('servicesGrid');
+      if (!grid) return;
+      const list = (currentTheme === 'creators') ? CREATOR_SERVICES : BRAND_SERVICES;
+
+      grid.innerHTML = list.map(s => `
+        <div class="theme-card rounded-3xl p-8 transition-all">
+          <span class="px-3 py-1 rounded-full text-xs font-bold bg-[#0145F2] text-[#EDF1F5]">${s.badge}</span>
+          <h3 class="text-2xl font-bold font-display mt-4">${s.title}</h3>
+          <p class="mt-2 text-sm font-bold leading-relaxed opacity-95">${s.desc}</p>
+          <button onclick="openBookingModal()" class="mt-6 w-full py-3.5 rounded-xl font-bold text-xs transition-all shadow-md bg-[#0145F2] hover:bg-[#0038cb] text-[#EDF1F5]">
+            CLAIM STRATEGY CALL →
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function updateCalculator() {
+      const val = parseInt(document.getElementById('viewsRange').value);
+      document.getElementById('currentViewsVal').innerText = (val / 1000).toFixed(0) + "K";
+      const projected = Math.round(val * (currentTheme === 'creators' ? 4.2 : 3.6));
+      document.getElementById('projectedViewsVal').innerText = (projected / 1000).toFixed(0) + "K";
+      document.getElementById('liftVal').innerText = "+" + ((projected - val) / 1000).toFixed(0) + "K Growth / Mo";
+    }
+
+    function openVideoModal(id) {
+      const all = CREATOR_VIDEOS.concat(BRAND_VIDEOS);
+      const video = all.find(v => v.id === id) || all[0];
+      document.getElementById('modalTitle').innerText = video.title;
+      document.getElementById('modalClient').innerText = "Client: " + video.client;
+      document.getElementById('modalDesc').innerText = video.description;
+      
+      const mediaDiv = document.getElementById('modalMedia');
+      mediaDiv.innerHTML = `<video src="${video.videoUrl}" controls autoPlay loop class="w-full h-full object-contain bg-black"></video>`;
+      document.getElementById('videoModal').classList.remove('hidden');
+    }
+
+    function closeVideoModal() {
+      document.getElementById('videoModal').classList.add('hidden');
+      document.getElementById('modalMedia').innerHTML = '';
+    }
+
+    function openBookingModal() {
+      document.getElementById('formContent').classList.remove('hidden');
+      document.getElementById('formSuccess').classList.add('hidden');
+      document.getElementById('bookingModal').classList.remove('hidden');
+    }
+
+    function closeBookingModal() {
+      document.getElementById('bookingModal').classList.add('hidden');
+    }
+
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      document.getElementById('formContent').classList.add('hidden');
+      document.getElementById('formSuccess').classList.remove('hidden');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      applyTheme();
+      selectPlanet('Earth');
+    });
+  </script>
+
+</body>
+</html>
